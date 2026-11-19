@@ -1,6 +1,4 @@
-import React, { useState } from 'react'
-
-export default function ({ description, setDescription }) {
+export default function TaskText ({ description, setDescription }) {
 
     return (
         <div style={{ marginBottom: '20px' }}>
@@ -8,6 +6,7 @@ export default function ({ description, setDescription }) {
                 詳細
             </label>
             <textarea
+                maxLength={100}
                 placeholder='詳細を入力(100文字以内)'
                 rows={4}
                 value={description}

@@ -1,13 +1,13 @@
 import React from 'react'
 
-export default function SaveButton({onSave}) {
+export default function SaveButton({onSave,label}) {
     return (
         <div>
             <button
                 onClick={onSave}
                 style={{
                 width: '100%',
-                padding: '14px',
+                padding: '8px',
                 borderRadius: '9999px',
                 border: 'none',
                 backgroundColor: '#6366f1',
@@ -18,7 +18,13 @@ export default function SaveButton({onSave}) {
                 marginTop: '20px'
                 }}
             >
-                タスクを追加
+                <h2
+                    style={{
+                        fontSize:'16px'
+                    }}
+                >
+                    {label}
+                </h2>
             </button>
         </div>
     );

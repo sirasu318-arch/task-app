@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.log
+git rm -r --cached node_modules
+git rm --cached .DS_Store src/.DS_Store
+git add .gitignore
+git commit -m "Add .gitignore and untrack node_modules"
+

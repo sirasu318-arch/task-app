@@ -1,6 +1,4 @@
-import React, { useState } from 'react'
-
-export default function ({dueDate,setDueDate}) {
+export default function DateInput ({dueDate,setDueDate}) {
 
     return (
         <div style={{ marginBottom: '20px' }}>

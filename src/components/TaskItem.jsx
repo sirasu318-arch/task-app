@@ -1,18 +1,21 @@
 import React, { useState,useEffect } from 'react'
 
-export default function TaskItem({ id,title, dueDate, priority,isDone,onToggle,task,onEditing,onDeleteTask,isFirst }) {
+export default function TaskItem({ task,onToggle,onEditing,onDeleteTask,isFirst }) {
+    const { id, title, dueDate, priority, isDone } = task;
     const [swipeX, setSwipeX] = useState(0);
     const [firstX, setFirstX] = useState(0);
     const [isDragging, setIsDragging] = useState(false);
+    const tagColor = getTagColor(priority, isDone);
 
     useEffect(() => {
-        if (isFirst) {
-            setSwipeX(-80);
-            setTimeout(() => {
-                setSwipeX(0);
-            }, 500);
-        }
-    }, []);
+        if (!isFirst) return;
+        const hasShownSwipe = sessionStorage.getItem('hasShownSwipe');
+        if (hasShownSwipe) return;
+        sessionStorage.setItem('hasShownSwipe', 'true');
+        setSwipeX(-80);
+        const timerId = setTimeout(() => setSwipeX(0), 500);
+        return () => clearTimeout(timerId);
+    }, [isFirst]);
 
     function handleTouchStart(e) {
         setFirstX(e.touches[0].clientX)
@@ -56,10 +59,20 @@ export default function TaskItem({ id,title, dueDate, priority,isDone,onToggle,t
         setIsDragging(false);
     }
 
-    const tagColor = getTagColor(priority, isDone);
+    function formatDate(isoDate) {
+        if (!isoDate) return "未設定";
+        const [year, month, day] = isoDate.split("-");
+        return `${Number(month)}月${Number(day)}日`;
+    }
 
     return (
-        <div style={{ position: 'relative', overflow: 'hidden',borderRadius: '12px',marginBottom: '10px' }}>
+        <div style={{
+            position: 'relative',
+            overflow: 'hidden',
+            borderRadius: '12px',
+            margin: '16px 24px',
+            boxShadow: '0 1px 3px rgba(0,0,0,1)',
+        }}>
             <div style={{
                 position: 'absolute',
                 right: 0,
@@ -69,7 +82,7 @@ export default function TaskItem({ id,title, dueDate, priority,isDone,onToggle,t
                 backgroundColor: '#dc2626',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center'
+                justifyContent: 'center',
             }}>
                 <button
                     onClick={(e) => {
@@ -94,16 +107,16 @@ export default function TaskItem({ id,title, dueDate, priority,isDone,onToggle,t
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
+            onMouseLeave={() => { if (isDragging) handleMouseUp(); }}
             style={{
+            position: 'relative',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             backgroundColor: 'white',
-            borderRadius: '12px',
             padding: '16px',
-            boxShadow: '0 1px 3px rgba(0,0,0,0,1)',
             transform: `translateX(${swipeX}px)`,
-            position: 'relative'
+            transition: isDragging ? 'none' : 'transform 0.25s ease',
         }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <input
@@ -123,7 +136,7 @@ export default function TaskItem({ id,title, dueDate, priority,isDone,onToggle,t
                     }}>
                         {title}
                     </p>
-                    <p style={{ margin: '0', fontSize: '13px', color: '#6b7280' }}>📅 期限: { dueDate }</p>
+                    <p style={{ margin: '0', fontSize: '13px', color: '#6b7280' }}>📅 期限: {formatDate(dueDate)}</p>
                 </div>
             </div>
             <span style={{
@@ -134,7 +147,7 @@ export default function TaskItem({ id,title, dueDate, priority,isDone,onToggle,t
                 fontSize: '13px'
             }}>
                 { isDone ? '完了': priority }
-            </span>
+                </span>
         </div>
         </div>
     );

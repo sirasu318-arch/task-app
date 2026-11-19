@@ -8,11 +8,6 @@ export default function TaskList({ tasks, onToggle,onEditing,onDeleteTask }) {
                 <TaskItem
                     key={task.id}
                     task={task}
-                    id={task.id}
-                    title={task.title}
-                    dueDate={task.dueDate}
-                    priority={task.priority}
-                    isDone={task.isDone}
                     onToggle={onToggle}
                     onEditing={onEditing}
                     onDeleteTask={onDeleteTask}

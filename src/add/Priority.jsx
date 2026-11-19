@@ -1,5 +1,3 @@
-import React, { useState } from 'react'
-
 export default function Priority({ priority,setPriority }) {
     return (
         <div style={{ display: 'flex', gap: '10px' }}>

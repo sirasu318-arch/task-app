@@ -1,6 +1,4 @@
-import React, { useState } from 'react'
-
-export default function Title({ title,setTitle}) {
+export default function Title({ title,setTitle }) {
 
     return (
         <div style={{ marginBottom: '20px' }}>
@@ -8,6 +6,7 @@ export default function Title({ title,setTitle}) {
                 タイトル<span style={{ color: 'red' }}>*</span>
             </label>
             <input
+                maxLength={30}
                 type='text'
                 placeholder='タスク名を入力(30文字以内)'
                 value={title}
